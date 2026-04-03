@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Garden of Night</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #101728, #05070d);
+      color: #ccc;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: 12px;
+      opacity: 0.6;
+      margin-bottom: 20px;
+    }
+
+    iframe {
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chat {
+      width: 300px;
+      height: 150px;
+      overflow-y: auto;
+      background: rgba(255,255,255,0.05);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    input {
+      width: 220px;
+      padding: 8px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      background: #1a1f2e;
+      color: white;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: none;
+      background: #2c3550;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Garden of Night</h1>
+  <div class="sub">…来たんだね</div>
+
+  <!-- 配信（あとで自分のに変える） -->
+  <iframe width="300" height="170"
+    src="https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID"
+    frameborder="0" allowfullscreen>
+  </iframe>
+
+  <!-- チャット -->
+  <div class="chat" id="chatBox"></div>
+
+  <div>
+    <input id="msg" placeholder="一言だけ…" />
+    <button onclick="send()">送信</button>
+  </div>
+
+  <!-- 波の音 -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b3c1b6fcb.mp3" type="audio/mp3">
+  </audio>
+
+<script>
+function send() {
+  const input = document.getElementById("msg");
+  const chatBox = document.getElementById("chatBox");
+
+  if (input.value.trim() === "") return;
+
+  const msg = document.createElement("div");
+  msg.textContent = input.value;
+  msg.style.opacity = "0";
+
+  chatBox.appendChild(msg);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  setTimeout(() => {
+    msg.style.transition = "1.5s";
+    msg.style.opacity = "1";
+  }, 100);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
